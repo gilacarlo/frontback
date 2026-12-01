@@ -42,8 +42,8 @@ async function buscarTodos() {
     data.pessoas.forEach(pessoa => {
         // console.log(pessoa)
         const li = document.createElement("li") // <li></li>
-        li.innerText = "ID: " + pessoa.id + "CPF: " + pessoa.cpf + "Email: " + pessoa.email,
-        lista.apendChild(li)
+        li.innerText = "ID: " + pessoa.id + "CPF: " + pessoa.cpf + "Email: " + pessoa.email
+        lista.appendChild(li)
     })
     // ul
     // criar uma li para cada pessoa dentro do data - forEach

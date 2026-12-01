@@ -7,16 +7,18 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: white;
+    background: #eef2f7;
     color: #333;
     padding: 40px 20px;
 }
 
 main {
-    max-width: 576px;
+    max-width: 900px;
     margin: auto;
-    background-color: #f0f0f4;
-    padding: 10px;
+    background-color: #f8fafc;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(31, 41, 55, 0.12);
 }
 
 header {
@@ -24,21 +26,21 @@ header {
 }
 
 h1 {
-    font-size: 23px;
+    font-size: 32px;
     margin-bottom: 8px;
 }
 
 header p {
-    font-size: 12px;
+    font-size: 14px;
     color: #666;
 }
 
 section {
     background-color: white;
     border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 14px;
-    margin-bottom: 13px;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
 }
 
 section span {
@@ -48,22 +50,23 @@ section span {
 }
 
 h2 {
-    font-size: 17px;
+    font-size: 20px;
     margin-top: 5px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .fields {
     display: flex;
-    margin-bottom: 13px;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
 }
 
 .fields label {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    margin-right: 10px;
+    flex: 1 1 150px;
+    min-width: 140px;
 }
 
 .fields label span {
@@ -72,12 +75,14 @@ h2 {
     margin-bottom: 5px;
 }
 
-input {
+input,
+select {
     width: 100%;
-    height: 29px;
-    padding: 7px;
+    height: 38px;
+    padding: 8px 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
+    background: white;
 }
 
 .action {
@@ -86,12 +91,13 @@ input {
 }
 
 button {
-    padding: 7px 10px;
+    padding: 9px 12px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 11px;
-    margin-right: 5px;
+    font-size: 13px;
+    margin-right: 8px;
+    margin-bottom: 8px;
 }
 
 .primary {
@@ -110,18 +116,22 @@ button {
 }
 
 .feedback {
-    font-size: 12px;
-    margin-top: 10px;
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 20px;
+    color: #2546a8;
 }
 
 ul {
-    padding-left: 20px;
-    font-size: 13px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
 }
 
 li {
-    padding: 7px;
+    padding: 10px;
     border-bottom: 1px solid #ddd;
+    line-height: 1.5;
 }
 
 button:hover {

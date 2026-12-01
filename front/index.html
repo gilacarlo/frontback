@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão de usuários</title>
+    <title>Controle de estoque</title>
     <link rel="stylesheet" href="./styles/estilo.css">
 
 </head>
@@ -11,51 +11,63 @@
 
 <main>
     <header>
-        <h1>Gestão de usuarios</h1>
-        <p>Cadastre, consulte, atualize e remova usuarios em so lugar.</p>
+        <h1>Controle de estoque</h1>
+        <p>Cadastre entradas e saídas de produtos em um só lugar.</p>
     </header>
 
     <section>
         <div>
-            <span>Dados do usuario</span>
-            <h2>Gerenciar cadastros</h2>
+            <span>Movimentações</span>
+            <h2>Gerenciar estoque</h2>
         </div>
-        <div>
-
         <div class="fields">
             <label class="field">
                 <span>ID:</span>
-                <input type="text" id="id"  placeholder="Ex: 007" autocomplete="off">
+                <input type="text" id="id" placeholder="Ex: 001" autocomplete="off">
             </label>
-                
-            <label for="field">
-                <span>CPF:</span>
-                <input type="text" id="cpf" placeholder="cpf" autocomplete="off">
+
+            <label class="field" for="produto">
+                <span>Produto:</span>
+                <input type="text" id="produto" placeholder="Nome do produto" autocomplete="off">
             </label>
-            
-            <!-- ESTE ABAIXO É NOVO -->
-            <label for="field">
-                <span>Email:</span>
-                <input type="text" id="email" placeholder="Email" autocomplete="off">
+
+            <label class="field" for="tipo">
+                <span>Tipo (E/S):</span>
+                <select id="tipo">
+                    <option value="">Selecione</option>
+                    <option value="E">Entrada</option>
+                    <option value="S">Saída</option>
+                </select>
+            </label>
+
+            <label class="field" for="quantidade">
+                <span>Quantidade:</span>
+                <input type="number" id="quantidade" min="1" step="1" placeholder="Ex: 10">
+            </label>
+
+            <label class="field" for="responsavel">
+                <span>Responsável:</span>
+                <input type="text" id="responsavel" placeholder="Nome do responsável" autocomplete="off">
             </label>
         </div>
 
-        <div class= action>
-            <button class="primary" type="button" onclick ="criar()">Criar Usuário</button>
-            <button class="secondary" type="button" onclick ="buscarTodos()">Buscar Todos</button>
-            <button class="secondary" type="button" onclick ="alterar()">Alterar</button>
-            <button class="danger" type="button" onclick ="deletar()">Deletar</button>
+        <div class="action">
+            <button class="primary" type="button" onclick="criar()">Criar</button>
+            <button class="secondary" type="button" onclick="buscarTodos()">Buscar todas</button>
+            <button class="secondary" type="button" onclick="buscarPorId()">Buscar por ID</button>
+            <button class="secondary" type="button" onclick="alterar()">Alterar</button>
+            <button class="danger" type="button" onclick="deletar()">Deletar</button>
         </div>
-        
-        <p class = "feedback" id="resultado"></p>
+
+        <p class="feedback" id="resultado"></p>
 
     </section>
 
     <section>
         <div>
-            <span>CADASTRADOS</span>
-            <h2>Lista de usuários</h2>
-        </div><h1>re</h1>
+            <span>REGISTROS</span>
+            <h2>Lista de movimentações</h2>
+        </div>
         <ul id="listaUsuarios"></ul>
     </section>
     

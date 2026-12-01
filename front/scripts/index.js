@@ -1,56 +1,131 @@
-async function criar() {  //async permite utilizar await dentro da função
-    const id = document.getElementById('id').value
-    const cpf = document.getElementById('cpf').value
-    const email = document.getElementById('email').value
+const API_URL = 'http://localhost:3000/api/v1'
 
-    // realizar a requisição pro back
-    // fetch() faz uma requisição para uma API
-    //await espera a resposta da requisição.
-    const response = await fetch ( // variavel chamada response
-        'http://localhost:3000/api/v1/pessoa',
-        {
-            method: "POST",
-            headers: {
-                "Content-Type":"application/json"
-            },
-            body: JSON.stringify({ id, cpf, email })
-        
-        }
-    )  
-    
-    const data = await response.json() // não esquecer o await
-
-    console.log(data) // so para exibir informação, não serve para nada 
-    const resultado = document.getElementById('resultado')
-    resultado.innerText = data.message
+function obterDados() {
+    return {
+        id: document.getElementById('id').value.trim(),
+        produto: document.getElementById('produto').value.trim(),
+        tipo: document.getElementById('tipo').value,
+        quantidade: document.getElementById('quantidade').value,
+        responsavel: document.getElementById('responsavel').value.trim()
+    }
 }
 
+function mostrarResultado(mensagem) {
+    document.getElementById('resultado').innerText = mensagem
+}
 
-// todo mundo: pessoas cadastradas no backend
+async function requisitar(url, opcoes = {}) {
+    try {
+        const response = await fetch(url, opcoes)
+        const data = await response.json()
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Não foi possível concluir a requisição.')
+        }
+
+        return data
+    } catch (erro) {
+        mostrarResultado(erro.message)
+        throw erro
+    }
+}
+
+async function criar() {
+    const dados = obterDados()
+
+    const data = await requisitar(`${API_URL}/movimentacao`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+    })
+
+    mostrarResultado(data.message)
+    await buscarTodos()
+}
+
 async function buscarTodos() {
-    // puxa o get pra pegar informa
-    // fetch faz uma requisição para uma API 
-    const response = await fetch(
-        'http://localhost:3000/api/v1/pessoas'
+    const data = await requisitar(`${API_URL}/movimentacoes`)
+    renderizarLista(data.movimentacoes)
+}
 
-    )
-    const data = await response.json()
-    console.log(data)
-    const lista = document.getElementById("listaUsuarios")
-    lista.innerHTML = ""
+async function buscarPorId() {
+    const id = document.getElementById('id').value.trim()
 
-    data.pessoas.forEach(pessoa => {
-        // console.log(pessoa)
-        const li = document.createElement("li") // <li></li>
-        li.innerText = "ID: " + pessoa.id + "CPF: " + pessoa.cpf + "Email: " + pessoa.email
+    if (!id) {
+        mostrarResultado('Informe o ID da movimentação.')
+        return
+    }
+
+    const data = await requisitar(`${API_URL}/movimentacao/${encodeURIComponent(id)}`)
+    renderizarLista([data.movimentacao])
+    preencherFormulario(data.movimentacao)
+}
+
+async function alterar() {
+    const dados = obterDados()
+
+    if (!dados.id) {
+        mostrarResultado('Informe o ID da movimentação que deseja alterar.')
+        return
+    }
+
+    const data = await requisitar(`${API_URL}/movimentacao/${encodeURIComponent(dados.id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+    })
+
+    mostrarResultado(data.message)
+    await buscarTodos()
+}
+
+async function deletar() {
+    const id = document.getElementById('id').value.trim()
+
+    if (!id) {
+        mostrarResultado('Informe o ID da movimentação que deseja remover.')
+        return
+    }
+
+    const data = await requisitar(`${API_URL}/movimentacao/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+    })
+
+    limparFormulario()
+    mostrarResultado(data.message)
+    await buscarTodos()
+}
+
+function renderizarLista(movimentacoes) {
+    const lista = document.getElementById('listaUsuarios')
+    lista.innerHTML = ''
+
+    if (movimentacoes.length === 0) {
+        const li = document.createElement('li')
+        li.innerText = 'Nenhuma movimentação cadastrada.'
+        lista.appendChild(li)
+        return
+    }
+
+    movimentacoes.forEach((movimentacao) => {
+        const li = document.createElement('li')
+        li.innerText = `ID: ${movimentacao.id} | Produto: ${movimentacao.produto} | Tipo: ${movimentacao.tipo === 'E' ? 'Entrada' : 'Saída'} | Quantidade: ${movimentacao.quantidade} | Responsável: ${movimentacao.responsavel}`
         lista.appendChild(li)
     })
-    // ul
-    // criar uma li para cada pessoa dentro do data - forEach
 }
-function alterar() {
-    alert('capotamo o uno')
+
+function preencherFormulario(movimentacao) {
+    document.getElementById('id').value = movimentacao.id
+    document.getElementById('produto').value = movimentacao.produto
+    document.getElementById('tipo').value = movimentacao.tipo
+    document.getElementById('quantidade').value = movimentacao.quantidade
+    document.getElementById('responsavel').value = movimentacao.responsavel
 }
-function deletar() {
-    alert('capotamo o palio')
+
+function limparFormulario() {
+    document.getElementById('id').value = ''
+    document.getElementById('produto').value = ''
+    document.getElementById('tipo').value = ''
+    document.getElementById('quantidade').value = ''
+    document.getElementById('responsavel').value = ''
 }
